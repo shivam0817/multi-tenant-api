@@ -26,3 +26,16 @@ Invoke-RestMethod "$url/tickets" -Headers $headers
 | GET | /audit | Admin | None |
 
 Each write and its audit event execute in one statement. Audit actors represent roles, not individual people. The local identity setup is for demonstrations only. Keep keys private and use a managed identity service before deployment.
+
+## Project flow
+
+```mermaid
+flowchart TD
+  A[HTTP request] --> B[Resolve workspace and role from session key]
+  B --> C{Authorized operation}
+  C -->|Read| D[Query tickets in that workspace]
+  C -->|Admin write| E[Update ticket and audit history together]
+  D --> F[(PostgreSQL or PGlite)]
+  E --> F
+  F --> G[JSON response]
+```
