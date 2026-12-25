@@ -1,0 +1,13 @@
+{
+  "name": "multi-tenant-api",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node api.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.0",
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}
